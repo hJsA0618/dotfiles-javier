@@ -1,0 +1,62 @@
+* {
+  background-image: none;
+  box-shadow: none;
+}
+
+window {
+  /* Fondo oscuro semi-transparente similar a tu Rofi/Waybar */
+  background-color: rgba(26, 30, 51, 0.7);
+}
+
+button {
+  color: #f8f8f2;
+  /* Color base de Ichigo */
+  background-color: #292F50; 
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 25%;
+  background-clip: padding-box;
+  border-radius: 20px;
+  
+  margin-top: 125px;
+  margin-bottom: 125px;
+  margin-left: 2px;
+  margin-right: 2px;
+  min-width: 150px;   
+  
+  border-width: 4px;
+  /* Borde un poco más oscuro para dar profundidad */
+  border-color: #1A1E33; 
+  font-size: medium;
+}
+
+button:focus, button:active, button:hover {
+  /* Cambio del morado Dracula al azul neón de tu Waybar */
+  background-color: #5a6ee0; 
+  border-color: #ffffff;
+  outline-style: none;
+}
+
+#lock {
+  background-image: image(url("/usr/share/wlogout/icons/lock.png"), url("/usr/local/share/wlogout/icons/lock.png"));
+}
+
+#shutdown {
+  background-image: image(url("/usr/share/wlogout/icons/shutdown.png"), url("/usr/local/share/wlogout/icons/shutdown.png"));
+}
+
+#reboot {
+  background-image: image(url("/usr/share/wlogout/icons/reboot.png"), url("/usr/local/share/wlogout/icons/reboot.png"));
+}
+
+#suspend {
+  background-image: image(url("/usr/share/wlogout/icons/suspend.png"), url("/usr/local/share/wlogout/icons/suspend.png"));
+}
+
+#hibernate {
+  background-image: image(url("/usr/share/wlogout/icons/hibernate.png"), url("/usr/local/share/wlogout/icons/hibernate.png"));
+}
+
+#logout {
+  background-image: image(url("/usr/share/wlogout/icons/logout.png"), url("/usr/local/share/wlogout/icons/logout.png"));
+}

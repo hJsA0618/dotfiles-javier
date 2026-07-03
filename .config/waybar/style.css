@@ -1,0 +1,118 @@
+* {
+	font-family: "JetBrains Mono", "JetBrainsMono NF", "Font Awesome 6 Free", "Font Awesome 6 Brands", sans-serif;    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background-color: transparent;
+    color: #ffffff;
+}
+
+/* --- GRUPOS (Pastillas flotantes) --- */
+.modules-left, .modules-center, .modules-right {
+    background-color: rgba(43, 48, 59, 0.85);
+    margin: 5px 5px;
+    border-radius: 18px;
+    padding: 0 10px;
+}
+
+/* --- WORKSPACES --- */
+#workspaces button {
+    padding: 0 6px;
+    color: #ffffff;
+    background-color: transparent;
+    border-radius: 14px;
+    margin: 2px 2px;
+    transition: all 0.3s ease;
+}
+#workspaces button.focused,
+#workspaces button.active {
+    background-color: #5a6ee0;
+    color: #ffffff;
+    outline: 2px solid rgba(90, 110, 224, 0.6);
+    outline-offset: -2px;
+}
+
+/* --- VENTANA --- */
+#window {
+    color: #ffffff;
+    font-weight: 700;
+    padding: 0 10px;
+}
+
+/* --- MÚSICA Y CAVA --- */
+#mpris {
+    color: #a0a0a0;
+    padding: 0 10px;
+}
+#custom-cava {
+    color: #5a6ee0;
+    text-shadow: 0 0 2px rgba(90, 110, 224, 0.6);
+    padding: 0 10px;
+}
+
+/* --- DERECHA (Sistema) --- */
+#pulseaudio, #power-profiles-daemon, #custom-power-profile, 
+#cpu, #memory, #temperature, #backlight, #battery, #clock, #tray {
+    padding: 0 8px;
+    color: #ffffff;
+}
+#battery.critical {
+    color: #ff5555;
+}
+
+/* --- BOTÓN POWER --- */
+#custom-power {
+    color: #ff7777;
+    padding: 0 10px;
+}
+
+/* --- SCRATCHPAD --- */
+#scratchpad {
+    color: #5a6ee0;
+    padding: 0 8px;
+}
+#scratchpad.empty {
+    color: rgba(90, 110, 224, 0.3);
+}
+
+/* --- TOOLTIPS --- */
+tooltip {
+    background-color: rgba(43, 48, 59, 0.95);
+    border: 2px solid #5a6ee0;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(90, 110, 224, 0.5);
+}
+tooltip label { 
+    color: #ffffff; 
+    padding: 8px; 
+}
+
+/* --- GRUPO HARDWARE (Drawer) --- */
+#group-hardware {
+    background-color: rgba(43, 48, 59, 0.85);
+    border-radius: 18px;
+    padding: 0 10px;
+    margin: 5px;
+    transition: all 0.5s ease;
+}
+/* Ocultar elementos cuando el drawer está cerrado */
+#group-hardware.not-visible #cpu,
+#group-hardware.not-visible #memory,
+#group-hardware.not-visible #temperature {
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+/* Mostrar al pasar el ratón */
+#group-hardware:hover #cpu,
+#group-hardware:hover #memory,
+#group-hardware:hover #temperature {
+    opacity: 1;
+}
+/* Tuerca */
+#custom-hardware-icon {
+    color: #5a6ee0;
+    padding: 0 5px;
+}

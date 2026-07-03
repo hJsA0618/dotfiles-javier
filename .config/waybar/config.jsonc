@@ -1,0 +1,149 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 40,
+    "spacing": 5,
+    "modules-left": ["group/left-side"],
+    "modules-center": ["group/center-side"],
+    "modules-right": ["group/right-side", "group/hardware"],
+    
+    "group/left-side": {
+        "orientation": "horizontal",
+        "modules": ["custom/power", "sway/workspaces", "sway/scratchpad", "sway/mode"]
+    },
+    "group/center-side": {
+        "orientation": "horizontal",
+        "modules": ["sway/window", "mpris"]
+    },
+    "group/right-side": {
+        "orientation": "horizontal",
+        "modules": ["idle_inhibitor", "pulseaudio", "power-profiles-daemon", "custom/power-profile", "backlight", "battery", "clock", "tray"]
+    },
+    "group/hardware": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 500,
+            "children-class": "not-visible",
+            "transition-left-to-right": false
+        },
+        "modules": ["custom/hardware-icon", "cpu", "memory", "temperature"]
+    },
+    
+    "custom/hardware-icon": {
+        "format": "",
+        "tooltip": false
+    },
+    "sway/workspaces": {
+        "disable-scroll": true,
+        "all-outputs": true
+    },
+    "sway/mode": {
+        "format": "<span style=\"italic\">{}</span>"
+    },
+    "sway/scratchpad": {
+        "format": "{icon} {count}",
+        "show-empty": false,
+        "format-icons": ["", ""],
+        "tooltip": true,
+        "tooltip-format": "{app}: {title}"
+    },
+    "sway/window": {
+            "format": "{}",
+            "max-length": 50,
+            "rewrite": {
+                "(.*)Brave(.*)": "  Brave",
+                "(.*)Firefox(.*)": "  Firefox",
+                "(.*)Discord(.*)": "  Discord",
+                "(.*)Spotify(.*)": "  Spotify",
+                "(.*)Code(.*)": "  VS Code",
+                "(.*)kitty(.*)": "  Terminal"
+            }
+        },
+    
+    "mpris": {
+        "format": "{player_icon} {dynamic}",
+        "format-paused": "{status_icon} <i>{dynamic}</i>",
+        "player-icons": {
+            "default": "",
+            "mpv": "",
+            "spotify": ""
+        },
+        "status-icons": {
+            "paused": ""
+        },
+        "max-length": 30,
+        "dynamic-order": ["title", "artist"]
+    },
+    "custom/power-profile": {
+        "exec": "powerprofilesctl get",
+        "interval": 30,
+        "format": " {}",
+        "on-click": "bash -c 'curr=$(powerprofilesctl get); [ \"$curr\" = \"balanced\" ] && powerprofilesctl set performance || [ \"$curr\" = \"performance\" ] && powerprofilesctl set power-saver || powerprofilesctl set balanced; pkill -RTMIN+1 waybar'",
+        "signal": 1
+    },
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Perfil: {profile}",
+        "format-icons": {
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
+        }
+    },
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "wlogout",
+        "tooltip": false
+    },
+    "cpu": {
+        "format": "{usage}% ",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "{}% "
+    },
+    "temperature": {
+        "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",
+        "critical-threshold": 80,
+        "format": " {temperatureC}°C"
+    },
+    "backlight": {
+        "format": "{icon} {percent}%",
+        "format-icons": ["", ""],
+        "on-scroll-up": "brightnessctl set 5%+",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon} {capacity}%",
+        "format-charging": "{capacity}% ",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "format-icons": { "activated": "", "deactivated": "" }
+    },
+    "network": {
+        "format-wifi": "{essid} ",
+        "format-ethernet": "Wired ",
+        "format-disconnected": "Disconnected ⚠"
+    },
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": " Muted",
+        "format-icons": { "default": ["", "", ""] },
+        "on-click": "pavucontrol"
+    },
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+    "custom/cava": {
+        "exec": "$HOME/.config/waybar/scripts/cava.sh",
+        "format": "{}",
+        "tooltip": false
+    },
+    "tray": {
+        "spacing": 10
+    }
+}

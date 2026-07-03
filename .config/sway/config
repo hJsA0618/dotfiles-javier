@@ -1,0 +1,359 @@
+###############################################################################
+#                         JAVIER SWAY CONFIGURATION                           #
+###############################################################################
+
+# =============================================================================
+# 1. VARIABLES Y PREFERENCIAS
+# =============================================================================
+set $mod Mod4
+set $term kitty
+set $left h
+set $down j
+set $up k
+set $right l
+
+# Lanzador de aplicaciones (Rofi)
+set $menu rofi -show drun -modes "drun,combi" -terminal '$term'
+
+# =============================================================================
+# 2. CONFIGURACIÓN DE PANTALLA Y CURSOR
+# =============================================================================
+# Escalado de salida
+output eDP-1 scale 1
+
+# Wallpaper (usa la variable de entorno HOME para máxima portabilidad)
+output * bg $HOME/.config/sway/wallpapers/608170.jpg fill
+
+# Cursor de sistema
+seat * xcursor_theme KayokoCursor 64
+
+
+# =============================================================================
+# 3. REGLAS DE VENTANA (for_window)
+# =============================================================================
+# Evita que el sistema entre en reposo mientras pcsx2-qt está enfocado
+for_window [app_id="pcsx2-qt"] inhibit_idle focus
+# Hace que las ventanas de tipo diálogo sean flotantes automáticamente
+for_window [window_role="dialog"] floating enable
+for_window [window_type="dialog"] floating enable
+for_window [window_role="bubble"] floating enable
+# Asegura que las preferencias de aplicaciones se vean bien
+for_window [app_id="firefox" title="Library"] floating enable
+for_window [app_id="nm-connection-editor"] floating enable
+for_window [app_id="pavucontrol"] floating enable
+for_window [class=".*"] inhibit_idle fullscreen
+
+# --- Reglas para Brave ---
+# Ventana de "Guardar como" o "Abrir archivo"
+for_window [app_id="brave-origin" title="Guardar archivo"] floating enable
+for_window [app_id="brave-origin" title="Abrir"] floating enable
+
+# Ventana de descargas o gestor de tareas de Brave
+for_window [app_id="brave-origin" title="Descargas"] floating enable
+for_window [app_id="brave-origin" title="Brave - Administrador de tareas"] floating enable
+
+# Ventana de configuración o extensiones
+for_window [app_id="brave-origin" title="Configuración"] floating enable
+for_window [app_id="brave-origin" title="Extensiones"] floating enable
+
+
+
+# =============================================================================
+# 4. EJECUCIÓN AL INICIO (AUTOSTART)
+# =============================================================================
+# Barra de estado
+exec waybar -C ~/.config/waybar-sway
+
+# Cambia el fondo de pantalla cada vez que se inicia sesión
+exec ~/.config/sway/cambiar_fondo.sh
+
+# Notificaciones (Matamos mako y lanzamos SwayNC)
+exec pkill mako; swaync
+
+# Autotiling de ventanas
+exec_always $HOME/.local/bin/autotiling
+
+# Temas GTK y apariencia de la interfaz
+exec_always {
+    gsettings set org.gnome.desktop.interface gtk-theme 'Dream-Violet-Dark-GTK'
+    gsettings set org.gnome.desktop.interface icon-theme 'Papirus-Dark'
+    gsettings set org.gnome.desktop.interface cursor-size 32
+    gsettings set org.gnome.desktop.interface cursor-theme 'KayokoCursor'
+    gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
+}
+
+
+# =============================================================================
+# 5. ENTRADA (TECLADO Y MOUSE)
+# =============================================================================
+input "*" {
+    xkb_layout "es,latam"
+    xkb_numlock enabled
+}
+
+input type:touchpad {
+    natural_scroll enabled
+    tap enabled
+}
+
+
+# =============================================================================
+# 6. ATAJOS DE APLICACIONES Y LANZADORES
+# =============================================================================
+# Mod+Return  Abrir terminal
+bindsym $mod+Return exec $term
+
+# Mod+v Abrir VS Code en modo Wayland
+bindsym $mod+v exec code --enable-features=UseOzonePlatform --ozone-platform=wayland
+
+# Mod+d  Abrir lanzador de aplicaciones (Rofi)
+bindsym $mod+d exec $menu
+
+# Mod+t  Abrir gestor de archivos (Thunar)
+bindsym $mod+t exec thunar
+
+# Mod+b  Abrir navegador (Brave)
+#bindsym $mod+b exec brave-browser
+bindsym $mod+b exec brave-origin
+
+# Mod+Shift+n  Alternar centro de notificaciones (SwayNC)
+bindsym $mod+Shift+n exec swaync-client -t -sw
+
+# Mod+k  Abrir buscador de atajos
+bindsym $mod+k exec ~/.local/bin/sway-help.sh
+
+# Mod4+w  Abrir selector de ventanas (Rofi)
+bindsym Mod4+w exec rofi -show window
+
+# Mod4+e  Abrir explorador de archivos en terminal (Ranger)
+bindsym Mod4+e exec kitty ranger
+
+# Mod+Control+k  Cambiar distribución de teclado + notificación
+bindsym $mod+Control+k exec swaymsg input "*" xkb_switch_layout next && \
+    notify-send "⌨️ Teclado" "Distribución: $(swaymsg -t get_inputs | jq -r '.[] | select(.type == \"keyboard\") | .xkb_active_layout_name' | head -n1)" -i input-keyboard -t 2000
+
+# Mod+Alt+w  Cambiar fondo de pantalla manualmente
+bindsym $mod+Mod1+w exec ~/.config/sway/cambiar_fondo.sh
+
+# Mod+Shift+Print  Capturar zona de pantalla -> Portapapeles y carpeta de Imágenes
+bindsym $mod+Shift+Print exec grim -g "$(slurp)" - | tee ~/Imágenes/captura_$(date +%Y%m%d_%H%M%S).png | wl-copy && \
+    notify-send "📷 Captura" "Guardada en Imágenes y Portapapeles" -t 2000
+
+
+# =============================================================================
+# 7. GESTIÓN DE SESIÓN
+# =============================================================================
+# Mod+Shift+q  Cerrar ventana enfocada
+bindsym $mod+Shift+q kill
+
+# Mod+Shift+c  Recargar configuración de Sway
+bindsym $mod+Shift+c reload
+
+# Mod+Shift+w  Abrir menú de apagado/cierre de sesión (wlogout)
+bindsym $mod+Shift+w exec wlogout -b 6
+
+# Mod+Escape  Bloquear pantalla
+bindsym $mod+Escape exec swaylock -f -i $HOME/.config/sway/wallpapers/1102269.jpg
+
+# Mod+Shift+e  Confirmar salida de Sway
+bindsym $mod+Shift+e exec swaynag -t warning -m '¿Deseas salir de Sway?' -B 'Sí, salir' 'swaymsg exit'
+
+
+# =============================================================================
+# 8. GESTIÓN DE VENTANAS Y NAVEGACIÓN
+# =============================================================================
+# --- Cambio de foco (Flechas) ---
+# Mod+Left  Enfocar ventana a la izquierda
+bindsym $mod+Left focus left
+
+# Mod+Down  Enfocar ventana hacia abajo
+bindsym $mod+Down focus down
+
+# Mod+Up  Enfocar ventana hacia arriba
+bindsym $mod+Up focus up
+
+# Mod+Right  Enfocar ventana a la derecha
+bindsym $mod+Right focus right
+
+# --- Movimiento de ventanas (Flechas) ---
+# Mod+Shift+Left  Mover ventana a la izquierda
+bindsym $mod+Shift+Left move left
+
+# Mod+Shift+Down  Mover ventana hacia abajo
+bindsym $mod+Shift+Down move down
+
+# Mod+Shift+Up  Mover ventana hacia arriba
+bindsym $mod+Shift+Up move up
+
+# Mod+Shift+Right  Mover ventana a la derecha
+bindsym $mod+Shift+Right move right
+
+
+# =============================================================================
+# 9. WORKSPACES Y LAYOUT
+# =============================================================================
+# --- Gestos táctiles (3 dedos) ---
+# Deslizar izquierda  Ir al workspace anterior
+bindgesture swipe:left workspace prev
+
+# Deslizar derecha  Ir al workspace siguiente
+bindgesture swipe:right workspace next
+
+# // atajos opcionales //
+#			|
+#			v
+
+# Deslizar abajo  Mostrar scratchpad
+bindgesture swipe:down scratchpad show
+
+# Deslizar arriba  Mostrar scratchpad
+bindgesture swipe:up scratchpad show
+
+# Permite mover los contenedores pellizcándolos
+#bindgesture pinch:inward+up move up
+#bindgesture pinch:inward+down move down
+#bindgesture pinch:inward+left move left
+#bindgesture pinch:inward+right move right
+
+# --- Cambio de Workspace ---
+# Mod+1  Ir al workspace 1
+bindsym $mod+1 workspace number 1
+# Mod+2  Ir al workspace 2
+bindsym $mod+2 workspace number 2
+# Mod+3  Ir al workspace 3
+bindsym $mod+3 workspace number 3
+# Mod+4  Ir al workspace 4
+bindsym $mod+4 workspace number 4
+# Mod+5  Ir al workspace 5
+bindsym $mod+5 workspace number 5
+# Mod+6  Ir al workspace 6
+bindsym $mod+6 workspace number 6
+# Mod+7  Ir al workspace 7
+bindsym $mod+7 workspace number 7
+# Mod+8  Ir al workspace 8
+bindsym $mod+8 workspace number 8
+# Mod+9  Ir al workspace 9
+bindsym $mod+9 workspace number 9
+# Mod+0  Ir al workspace 10
+bindsym $mod+0 workspace number 10
+
+# --- Mover contenedor a Workspace ---
+# Mod+Shift+1  Mover ventana al workspace 1
+bindsym $mod+Shift+1 move container to workspace number 1
+# Mod+Shift+2  Mover ventana al workspace 2
+bindsym $mod+Shift+2 move container to workspace number 2
+# Mod+Shift+3  Mover ventana al workspace 3
+bindsym $mod+Shift+3 move container to workspace number 3
+# Mod+Shift+4  Mover ventana al workspace 4
+bindsym $mod+Shift+4 move container to workspace number 4
+# Mod+Shift+5  Mover ventana al workspace 5
+bindsym $mod+Shift+5 move container to workspace number 5
+# Mod+Shift+6  Mover ventana al workspace 6
+bindsym $mod+Shift+6 move container to workspace number 6
+# Mod+Shift+7  Mover ventana al workspace 7
+bindsym $mod+Shift+7 move container to workspace number 7
+# Mod+Shift+8  Mover ventana al workspace 8
+bindsym $mod+Shift+8 move container to workspace number 8
+# Mod+Shift+9  Mover ventana al workspace 9
+bindsym $mod+Shift+9 move container to workspace number 9
+# Mod+Shift+0  Mover ventana al workspace 10
+bindsym $mod+Shift+0 move container to workspace number 10
+
+# --- Navegación entre workspaces por output ---
+# Mod+Control+Left  Ir al workspace anterior en este output
+bindsym $mod+Control+Left workspace prev_on_output
+# Mod+Control+Right  Ir al workspace siguiente en este output
+bindsym $mod+Control+Right workspace next_on_output
+
+# --- Mover ventana a los workspaces de los lados ---
+# Mod+Ctrl+Shift+Left  Mover ventana al workspace anterior y cambiar a él
+bindsym $mod+Ctrl+Shift+Left move container to workspace prev, workspace prev
+# Mod+Ctrl+Shift+Right  Mover ventana al workspace siguiente y cambiar a él
+bindsym $mod+Ctrl+Shift+Right move container to workspace next, workspace next
+
+# --- División de contenedores ---
+# Mod+Shift+b  Dividir horizontalmente
+bindsym $mod+Shift+b splith
+# Mod+Shift+v  Dividir verticalmente
+bindsym $mod+Shift+v splitv
+
+# No usare probablemente
+#bindsym $mod+s       layout stacking
+#bindsym $mod+w       layout tabbed
+#bindsym $mod+e       layout toggle split
+
+# --- Layout general ---
+# Mod+f  Alternar pantalla completa
+bindsym $mod+f fullscreen
+# Mod+Shift+Space  Alternar modo flotante
+bindsym $mod+Shift+space floating toggle
+# Mod+Space  Alternar foco entre modo flotante y en mosaico
+bindsym $mod+space focus mode_toggle
+# Mod+a  Enfocar contenedor padre
+bindsym $mod+a focus parent
+
+
+# =============================================================================
+# 10. SCRATCHPAD (BAG OF HOLDING)
+# =============================================================================
+# Mod+Shift+Minus  Enviar ventana al scratchpad
+bindsym $mod+Shift+minus move scratchpad
+
+# Mod+Minus  Mostrar ventana del scratchpad
+bindsym $mod+minus scratchpad show
+
+
+# =============================================================================
+# 11. MODO REDIMENSIONAR (RESIZE)
+# =============================================================================
+mode "resize" {
+    # h  Reducir ancho
+    bindsym $left  resize shrink width 10px
+    # j  Aumentar alto
+    bindsym $down  resize grow height 10px
+    # k  Reducir alto
+    bindsym $up    resize shrink height 10px
+    # l  Aumentar ancho
+    bindsym $right resize grow width 10px
+
+    # Flecha izquierda  Reducir ancho
+    bindsym Left   resize shrink width 10px
+    # Flecha abajo  Aumentar alto
+    bindsym Down   resize grow height 10px
+    # Flecha arriba  Reducir alto
+    bindsym Up     resize shrink height 10px
+    # Flecha derecha  Aumentar ancho
+    bindsym Right  resize grow width 10px
+
+    # Enter  Salir del modo resize
+    bindsym Return mode "default"
+    # Escape  Salir del modo resize
+    bindsym Escape mode "default"
+}
+#bindsym $mod+r mode "resize"
+
+
+# =============================================================================
+# 12. APARIENCIA Y ESTÉTICA (AMETHYST VIBRANTE)
+# =============================================================================
+# Gaps (Espaciado)
+gaps inner 10
+gaps outer 4
+smart_borders on
+
+# Bordes de ventana
+default_border pixel 4
+floating_modifier $mod normal
+
+# Esquema de Colores
+# Estructura:            [borde]   [fondo]   [texto]   [indicador] [borde_hijo]
+client.focused           #5A6EE0   #292F50   #ffffff   #87CEEB     #5A6EE0
+client.focused_inactive  #1A1E33   #1A1E33   #888888   #1A1E33     #1A1E33
+client.unfocused         #141726   #141726   #555555   #141726     #141726
+client.urgent            #FF5555   #FF5555   #ffffff   #FF5555     #FF5555
+
+
+# =============================================================================
+# 13. INCLUDES EXTERNOS
+# =============================================================================
+include '$(/usr/libexec/sway/layered-include "/usr/share/sway/config.d/*.conf" "/etc/sway/config.d/*.conf" "${XDG_CONFIG_HOME:-$HOME/.config}/sway/config.d/*.conf")'

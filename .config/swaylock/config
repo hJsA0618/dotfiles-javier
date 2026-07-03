@@ -1,0 +1,19 @@
+# Fondo y blur
+image=$HOME/.config/sway/wallpapers/1102269.jpg
+scaling=fill
+
+# Eliminar el color sólido del círculo
+inside-color=00000000
+# Hacer el anillo muy fino y elegante
+ring-color=ffffff66   # Un blanco con 40% de transparencia
+line-color=00000000
+separator-color=00000000
+
+# Colores de estado
+key-hl-color=87ceeb
+wrong-color=ff5555
+text-color=ffffff
+
+# Hacer el círculo pequeño y centrado
+indicator-radius=20
+indicator-thickness=4
